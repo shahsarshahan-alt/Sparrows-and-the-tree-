@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمایشگاه گنجشک‌ها و درخت</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .app-wrapper {
+      height: 100%;
+      overflow-auto;
+      background: linear-gradient(180deg, #fdfbf8 0%, #f5ede3 40%, #ede5d9 100%);
+      position: relative;
+    }
+
+    .app-wrapper::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 15% 85%, rgba(212, 165, 116, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(168, 135, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(200, 168, 130, 0.04) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #1a140d 0%, #2a2115 30%, #3d3120 60%, #4a3f33 85%, #5c4e42 100%);
+      color: #fff;
+      padding: 140px 20px 160px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-bottom: 4px solid rgba(212, 165, 116, 0.5);
+    }
+
+    .header-section::before {
+      content: '🐦';
+      position: absolute;
+      left: 8%;
+      top: 12%;
+      font-size: 5rem;
+      opacity: 0.06;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .header-section::after {
+      content: '🌳';
+      position: absolute;
+      right: 8%;
+      bottom: 12%;
+      font-size: 5rem;
+      opacity: 0.06;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .header-title {
+      font-size: 6.5rem;
+      font-weight: 900;
+      margin-bottom: 35px;
+      letter-spacing: 8px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7), 0 0 50px rgba(212, 165, 116, 0.6), 0 0 100px rgba(212, 165, 116, 0.3);
+      background: linear-gradient(135deg, #ffd700 0%, #fff 40%, #f5e8d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Playfair Display', serif;
+      line-height: 1.1;
+      animation: titleGlow 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 165, 116, 0.4), 0 0 80px rgba(255, 215, 0, 0.2); }
+      50% { text-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7), 0 0 60px rgba(212, 165, 116, 0.7), 0 0 120px rgba(255, 215, 0, 0.5); }
+    }
+
+    .header-subtitle {
+      font-size: 1.4rem;
+      font-weight: 300;
+      opacity: 0.9;
+      letter-spacing: 3px;
+      position: relative;
+      z-index: 1;
+      color: #e8d9c3;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .content-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section {
+      margin-bottom: 70px;
+      background: linear-gradient(135deg, #fffef9 0%, #fefcf5 50%, #fdfaf2 100%);
+      border-radius: 32px;
+      padding: 70px;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.12), 0 15px 45px rgba(212, 165, 116, 0.18), inset 0 2px 0 rgba(255, 255, 255, 1), inset 0 -1px 3px rgba(212, 165, 116, 0.08);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 2.5px solid rgba(212, 165, 116, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: -70%;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, rgba(212, 165, 116, 0.1) 40%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      transition: all 0.9s ease;
+    }
+    
+    .section::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      transition: all 0.9s ease;
+    }
+
+    .section:hover {
+      transform: translateY(-18px);
+      box-shadow: 0 55px 120px rgba(0, 0, 0, 0.18), 0 25px 55px rgba(212, 165, 116, 0.25), inset 0 2px 0 rgba(255, 255, 255, 1);
+      border-color: rgba(255, 215, 0, 0.5);
+      background: linear-gradient(135deg, #fffef9 0%, #fffbf5 50%, #fef9f0 100%);
+    }
+
+    .section:hover::before {
+      top: -50%;
+      right: -20px;
+    }
+    
+    .section:hover::after {
+      bottom: -30%;
+      left: 0px;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #1a1410;
+      margin-bottom: 35px;
+      position: relative;
+      padding-bottom: 22px;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100px;
+      height: 6px;
+      background: linear-gradient(90deg, #daa520 0%, #ffd700 50%, #d4a574 100%);
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.35);
+    }
+
+    .info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 28px;
+      padding: 28px;
+      background: linear-gradient(135deg, #fef9f3 0%, #faf6f0 100%);
+      border-radius: 16px;
+      border-right: 6px solid #c8a882;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(200, 168, 130, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c8a882, transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .info-box:hover {
+      background: linear-gradient(135deg, #fdf4eb 0%, #f9ede0 100%);
+      border-right-color: #d4a574;
+      transform: translateX(-6px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(139, 111, 71, 0.12);
+    }
+
+    .info-box:hover::before {
+      opacity: 1;
+    }
+
+    .info-icon {
+      font-size: 3.5rem;
+      flex-shrink: 0;
+      animation: float 4s ease-in-out infinite, pulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .info-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2d2416;
+      margin: 0 0 10px 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .info-content p {
+      color: #555;
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .location-link {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 24px 60px;
+      background: linear-gradient(135deg, #daa520 0%, #ffd700 45%, #d4af37 100%);
+      color: #2a1f0f;
+      text-decoration: none;
+      border-radius: 18px;
+      font-weight: 900;
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 18px 60px rgba(218, 165, 32, 0.5), 0 0 40px rgba(255, 215, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      font-size: 1.25rem;
+      letter-spacing: 2.5px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+      text-transform: uppercase;
+    }
+
+    .location-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 1s ease;
+      z-index: 1;
+    }
+
+    .location-link:hover::before {
+      left: 100%;
+    }
+
+    .location-link:hover {
+      background: linear-gradient(135deg, #ffd700 0%, #ffed4e 45%, #ffd700 100%);
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 28px 80px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.5);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .location-link:active {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .about-text {
+      color: #1a1a1a;
+      line-height: 2.3;
+      font-size: 1.25rem;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #1a140d 0%, #2a2115 40%, #3a3120 100%);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+      margin-top: 70px;
+      border-top: 5px solid rgba(212, 165, 116, 0.4);
+      box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.92;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="header-section">
+      <h1 class="header-title" id="gallery-title">گنجشک‌ها و درخت</h1>
+      <p class="header-subtitle" id="artist-name">هنرمند: سارا اشکانی</p>
+    </div>
+
+    <div class="content-container">
+      <!-- بخش درباره نمایشگاه -->
+      <div class="section">
+        <h2 class="section-title">درباره نمایشگاه</h2>
+        <p class="about-text">
+          نمایشگاه گنجشک‌ها و درخت فضایی تخصصی برای نمایش آثار هنری منحصربه‌فرد و دلکش سارا اشکانی است. هر اثر با دقت و عشق طراحی شده و داستانی منفرد را روایت می‌کند. ما به میهمانان خود دعوت می‌کنیم تا به سفری هنری فریبنده بپیوندند.
+        </p>
+      </div>
+
+      <!-- بخش اطلاعات تماس -->
+      <div class="section">
+        <h2 class="section-title">ارتباط با ما</h2>
+        
+        <div class="info-box">
+          <div class="info-icon">📞</div>
+          <div class="info-content">
+            <h3>تماس مستقیم</h3>
+            <p id="phone-text">۰۹۱۲۲۶۸۲۱۱۹</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-icon">🕐</div>
+          <div class="info-content">
+            <h3>ساعات بازدید</h3>
+            <p id="hours-text">۱۶:۰۰ تا ۱۹:۰۰</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش موقعیت جغرافیایی -->
+      <div class="section">
+        <h2 class="section-title">موقعیت جغرافیایی</h2>
+        <p class="about-text" id="location-text" style="margin-bottom: 20px;">
+          نمایشگاه در یک مکان دنج و آرام واقع شده که بهترین فضا برای تماشای آثار هنری فراهم می‌کند.
+        </p>
+        <a href="https://maps.app.goo.gl/T6AoRAi5mQGCkR4A8" target="_blank" rel="noopener noreferrer" class="location-link">
+          📍 مسیریابی بر روی نقشه
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p id="footer-text">© ۱۴۰۳ نمایشگاه گنجشک‌ها و درخت | تمامی حقوق محفوظ است</p>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      gallery_title: "🐦 گنجشک‌ها و درخت 🌳",
+      artist_name: "هنرمند: سارا اشکانی",
+      about_text: "نمایشگاه گنجشک‌ها و درخت فضایی تخصصی برای نمایش آثار هنری منحصربه‌فرد و دلکش سارا اشکانی است. هر اثر با دقت و عشق طراحی شده و داستانی منفرد را روایت می‌کند. ما به میهمانان خود دعوت می‌کنیم تا به سفری هنری فریبنده بپیوندند.",
+      phone_number: "۰۹۱۲۲۶۸۲۱۱۹",
+      working_hours: "۱۶:۰۰ تا ۱۹:۰۰",
+      location_description: "نمایشگاه در یک مکان دنج و آرام واقع شده که بهترین فضا برای تماشای آثار هنری فراهم می‌کند.",
+      footer_text: "© ۱۴۰۳ نمایشگاه گنجشک‌ها و درخت | تمامی حقوق محفوظ است"
+    };
+
+    let config = { ...defaultConfig };
+
+    async function initializeSDK() {
+      if (!window.elementSdk) return;
+
+      await window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = newConfig;
+          document.getElementById('gallery-title').textContent = config.gallery_title || defaultConfig.gallery_title;
+          document.getElementById('artist-name').textContent = config.artist_name || defaultConfig.artist_name;
+          document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+          document.getElementById('phone-text').textContent = config.phone_number || defaultConfig.phone_number;
+          document.getElementById('hours-text').textContent = config.working_hours || defaultConfig.working_hours;
+          document.getElementById('location-text').textContent = config.location_description || defaultConfig.location_description;
+          document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+        },
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: () => new Map([
+          ["gallery_title", config.gallery_title || defaultConfig.gallery_title],
+          ["artist_name", config.artist_name || defaultConfig.artist_name],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          ["phone_number", config.phone_number || defaultConfig.phone_number],
+          ["working_hours", config.working_hours || defaultConfig.working_hours],
+          ["location_description", config.location_description || defaultConfig.location_description],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    initializeSDK();
+  </script>
+</body>
+</html>
+<h1>سلام! سایت من فعاله</h1>
